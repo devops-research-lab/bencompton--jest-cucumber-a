@@ -1,14 +1,8 @@
 name: Release
-
-on:
-  workflow_dispatch:
-
 permissions:
   contents: read
-
 env:
-  HUSKY: 0 # for disable husky on ci
-
+  HUSKY: 0
 jobs:
   release:
     if: github.event_name == 'workflow_dispatch'
@@ -19,25 +13,19 @@ jobs:
       issues: write
       pull-requests: write
       id-token: write
-
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
       with:
         fetch-depth: 0
-
     - name: Setup Node v20.x
       uses: actions/setup-node@v4
       with:
         node-version: 20.x
-
-    # https://docs.npmjs.com/cli/v10/commands/npm-ci
     - name: Install Package
       run: npm ci
-
     - name: Build Project
       run: npm run build
-
     - name: Release
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -47,3 +35,5 @@ jobs:
         GIT_COMMITTER_EMAIL: release[bot]@users.noreply.github.com
         GIT_COMMITTER_NAME: release[bot]
       run: npm run release
+'on':
+  workflow_dispatch: null
