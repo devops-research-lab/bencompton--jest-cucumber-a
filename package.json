@@ -35,7 +35,7 @@
     "@cucumber/gherkin": "^17.0.0",
     "callsites": "^3.0.0",
     "glob": "^10.3.10",
-    "uuid": "^9.0.1"
+    "uuid": "^14.0.3"
   },
   "peerDependencies": {
     "@types/jest": ">=29.5.12",
